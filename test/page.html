@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>margin test page</title>
+<h1 id="title">margin test page</h1>
+<p>Press Alt+Shift+C, click this sentence, and leave a note.</p>
+<canvas id="c" width="320" height="160" style="border:1px solid #ccc"></canvas>
+<script>
+  const g = document.getElementById('c').getContext('2d')
+  g.fillStyle = '#3a7'; g.fillRect(40, 40, 120, 80)
+  document.addEventListener('click', () => console.log('page saw a click'))
+</script>
