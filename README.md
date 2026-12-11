@@ -2,6 +2,7 @@
 
 Click anywhere on a page in Chrome to leave a note for Claude Code.
 
+- Drag across text or double-click a word to suggest an edit: the page shows it struck through with your replacement inline
 - Works on any page: local HTML, localhost, live sites, canvases, maps and images
 - Each note keeps the URL, click point, element selector, nearby text and a screenshot crop
 - Notes reach the Claude session whose folder holds the page, or that claimed its URL

@@ -35,7 +35,15 @@ test('native host: add then list over length-prefixed JSON', async () => {
   const { id } = await native(dir, { type: 'add', url, x: 10, y: 20, selector: 'h1', quote: 'Hi', comment: 'Bigger', shot: PNG })
   assert.match(id, /^[0-9a-f-]{36}$/)
   const { notes } = await native(dir, { type: 'list', url })
-  assert.deepEqual(notes, [{ id, x: 10, y: 20, comment: 'Bigger', status: 'open' }])
+  assert.deepEqual(notes, [{ id, x: 10, y: 20, quote: 'Hi', comment: 'Bigger', status: 'open' }])
+})
+
+test('native host: a suggested edit lists its quote and replacement', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'margin-'))
+  const url = 'file:///x/page.html'
+  const { id } = await native(dir, { type: 'add', url, x: 1, y: 2, selector: 'p', quote: 'old words', replacement: 'new words', comment: '' })
+  const { notes } = await native(dir, { type: 'list', url })
+  assert.deepEqual(notes, [{ id, x: 1, y: 2, quote: 'old words', comment: '', replacement: 'new words', status: 'open' }])
 })
 
 test('mcp: list_feedback scope, get_screenshot, resolve, claim', async () => {
@@ -60,6 +68,9 @@ test('mcp: list_feedback scope, get_screenshot, resolve, claim', async () => {
 
     const shot = await client.callTool({ name: 'get_screenshot', arguments: { id } })
     assert.deepEqual(shot.content, [{ type: 'image', data: PNG, mimeType: 'image/png' }])
+
+    await native(dir, { type: 'add', url: fileUrl, x: 1, y: 2, selector: 'p', quote: 'Old  title', replacement: 'New title', comment: '' })
+    assert.match((await client.callTool({ name: 'list_feedback', arguments: {} })).content[0].text, /Suggested edit, replace <page_content>Old title<\/page_content>\nwith: New title/)
 
     await client.callTool({ name: 'claim', arguments: { url_prefix: 'http://localhost:9999/' } })
     assert.match((await client.callTool({ name: 'list_feedback', arguments: {} })).content[0].text, /Comment: elsewhere/)
