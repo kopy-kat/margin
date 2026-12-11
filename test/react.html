@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>margin react test page</title>
+<div id="root"></div>
+<script type="module">
+  import React, { useEffect, useState } from 'https://esm.sh/react@19'
+  import { createRoot } from 'https://esm.sh/react-dom@19/client'
+  const h = React.createElement
+  function App() {
+    const [n, setN] = useState(0)
+    useEffect(() => {
+      const t = setInterval(() => setN((v) => v + 1), 2000)
+      return () => clearInterval(t)
+    }, [])
+    return h('main', null,
+      h('h1', null, 'margin react test page'),
+      h('p', null, 'This paragraph never re-renders. Drag across a few of these words to suggest an edit.'),
+      h('p', null, 'This one re-renders every two seconds: tick ', n, '. Suggest an edit to the words before the number.'),
+      h('button', { onClick: () => setN(0) }, 'Reset tick'),
+    )
+  }
+  createRoot(document.getElementById('root')).render(h(App))
+</script>
