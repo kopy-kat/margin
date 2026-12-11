@@ -29,8 +29,7 @@ claude mcp add --scope user margin -- "$NODE" "$DIR/margin.mjs" mcp
 
 cat <<MSG
 
-Installed. Two manual steps:
-1. chrome://extensions → margin → Details → turn on "Allow access to file URLs".
-2. For push delivery, start Claude with: --dangerously-load-development-channels server:margin
+Installed. One manual step:
+chrome://extensions → margin → Details → turn on "Allow access to file URLs".
 Shortcut: Alt+Shift+C (change at chrome://extensions/shortcuts).
 MSG
