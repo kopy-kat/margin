@@ -15,8 +15,7 @@ Click anywhere on a page in Chrome to leave a note for Claude Code.
 
 Then turn on "Allow access to file URLs" for margin. Alt+Shift+C toggles comment mode; Esc stops.
 
-For notes to arrive without asking, start Claude with
-`--dangerously-load-development-channels server:margin`. Otherwise ask Claude to check margin feedback.
+Ask Claude to check margin feedback when you want notes picked up.
 
 Page text in a note is passed to Claude marked as untrusted. The overlay uses a closed shadow root and ignores synthetic events, so a page can't write notes.
 
